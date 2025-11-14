@@ -1,0 +1,17 @@
+Name,Calories,FatContent,ProteinContent,CarbohydrateContent,RecipeIngredientParts
+Paneer Bhurji,250,15,18,8,"['Paneer','Tomato','Onion','Spices']"
+Vegetable Pulao,200,5,6,35,"['Rice','Carrot','Peas','Spices']"
+Chicken Curry,300,20,25,10,"['Chicken','Onion','Tomato','Spices']"
+Masoor Dal,180,4,12,20,"['Masoor Dal','Onion','Tomato','Spices']"
+Roti,120,1,4,25,"['Wheat Flour','Water','Salt']"
+Idli,100,0.5,3,20,"['Rice','Urad Dal','Water']"
+Dhokla,150,5,6,25,"['Gram Flour','Yogurt','Spices']"
+Chole,250,10,15,30,"['Chickpeas','Onion','Tomato','Spices']"
+Aloo Paratha,300,12,8,40,"['Wheat Flour','Potato','Spices','Oil']"
+Bhindi Masala,120,5,3,10,"['Bhindi','Onion','Tomato','Spices']"
+Rajma,220,6,12,35,"['Kidney Beans','Onion','Tomato','Spices']"
+Butter Chicken,400,25,30,10,"['Chicken','Butter','Cream','Tomato','Spices']"
+Samosa,150,8,3,20,"['Wheat Flour','Potato','Peas','Spices','Oil']"
+Poha,180,4,5,30,"['Rice Flakes','Peanuts','Onion','Spices']"
+Upma,200,5,4,28,"['Semolina','Vegetables','Spices']"
+

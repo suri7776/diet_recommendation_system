@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Diet Recommender</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to right, #f9f9f9, #e6f0fa);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        h1 {
+            margin-top: 30px;
+            color: #2c3e50;
+            text-shadow: 1px 1px 2px #ccc;
+        }
+
+        /* Input section */
+        .input-container {
+            margin: 15px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        input {
+            padding: 12px 15px;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 5px #3498db;
+        }
+
+        button {
+            padding: 12px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+
+        /* Results */
+        .result {
+            margin-top: 20px;
+            width: 90%;
+            max-width: 700px;
+        }
+
+        .recipe {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .recipe:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .recipe h3 {
+            margin: 0 0 10px 0;
+            color: #34495e;
+        }
+
+        .recipe p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        /* No results */
+        .no-result {
+            text-align: center;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding: 15px;
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <h1>Indian Diet Recommender</h1>
+    <div class="input-container">
+        <input type="number" id="calories" placeholder="Calories">
+        <input type="number" id="protein" placeholder="Protein (g)">
+    </div>
+    <div class="input-container">
+        <input type="text" id="ingredients" placeholder="Ingredients (comma-separated)">
+        <button onclick="getRecommendations()">Get Diet</button>
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <footer>
+        &copy; 2025 Indian Diet Recommender
+    </footer>
+
+    <script>
+        async function getRecommendations() {
+            const calories = document.getElementById('calories').value;
+            const protein = document.getElementById('protein').value;
+            const ingredients = document.getElementById('ingredients').value;
+            const resultDiv = document.getElementById('result');
+
+            resultDiv.innerHTML = '<p class="no-result">Loading recommendations...</p>';
+
+            if (!calories || !protein) {
+                alert("Please enter both calories and protein values!");
+                resultDiv.innerHTML = '';
+                return;
+            }
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/predict/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        calories: parseFloat(calories),
+                        protein: parseFloat(protein),
+                        ingredients: ingredients ? ingredients.split(',').map(i => i.trim()) : []
+                    })
+                });
+
+                const data = await response.json();
+                resultDiv.innerHTML = '';
+
+                if (!data.output || data.output.length === 0) {
+                    resultDiv.innerHTML = '<p class="no-result">No matching recipes found!</p>';
+                    return;
+                }
+
+                data.output.forEach(recipe => {
+                    const div = document.createElement('div');
+                    div.className = 'recipe';
+                    div.innerHTML = `
+                        <h3>${recipe.Name}</h3>
+                        <p><strong>Calories:</strong> ${recipe.Calories}</p>
+                        <p><strong>Protein:</strong> ${recipe.ProteinContent} g</p>
+                        <p><strong>Ingredients:</strong> ${recipe.RecipeIngredientParts.join(', ')}</p>
+                    `;
+                    resultDiv.appendChild(div);
+                });
+
+            } catch (error) {
+                resultDiv.innerHTML = '<p class="no-result">Error connecting to server. Make sure FastAPI backend is running!</p>';
+            }
+        }
+    </script>
+</body>
+</html>
